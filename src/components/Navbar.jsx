@@ -47,11 +47,11 @@ function Navbar({ isHovered, onMenuClick }) {
             <li key={item.name} className="relative h-24 flex items-center group">
               <Link 
                 to={item.href}
-                className="text-[24px] font-normal text-slate-800 tracking-[-0.06em] hover:text-emerald-600 transition-colors"
+                className="text-[24px] font-normal text-slate-800 tracking-[-0.06em] hover:text-blue-700 transition-colors"
               >
                 {item.name}
               </Link>
-              <span className={`absolute bottom-0 left-0 h-[2px] bg-emerald-500 transition-all duration-300 ${isHovered ? "w-0 group-hover:w-full" : "w-0"}`} />
+              <span className={`absolute bottom-0 left-0 h-[2px] bg-blue-600 transition-all duration-300 ${isHovered ? "w-0 group-hover:w-full" : "w-0"}`} />
             </li>
           ))}
         </ul>
@@ -72,7 +72,7 @@ function Navbar({ isHovered, onMenuClick }) {
                     key={s.name} 
                     to={s.href} 
                     onClick={onMenuClick}
-                    className="text-[17px] font-light text-slate-400 hover:text-emerald-600 transition-all whitespace-nowrap"
+                    className="text-[17px] font-light text-slate-400 hover:text-blue-700 transition-all whitespace-nowrap"
                   >
                     {s.name}
                   </Link>
