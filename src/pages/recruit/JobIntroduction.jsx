@@ -31,46 +31,52 @@ function JobIntroduction() {
   return (
     <main className="pt-32 pb-40 bg-white">
       {/* 상단 타이틀 */}
-      <section className="max-w-[1200px] mx-auto px-6 mb-24">
-        <h2 className="text-[48px] font-bold text-slate-900 tracking-tight mb-6">직무소개</h2>
-        <p className="text-[20px] text-slate-500 font-light leading-relaxed">
-          최고의 기술력과 열정으로 미래를 설계하는 <br />
-          분야별 전문가들이 모여 혁신을 실현하고 있습니다.
-        </p>
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 mb-32 animate-fadeIn">
+        <div className="border-b-2 border-slate-900 pb-12">
+          <span className="text-emerald-600 text-xs tracking-[0.3em] uppercase mb-6 block font-black">Careers</span>
+          <h2 className="text-5xl md:text-7xl font-black text-slate-900 tracking-tight mb-8">직무소개</h2>
+          <p className="text-xl md:text-2xl text-slate-500 font-bold leading-tight tracking-tight">
+            최고의 기술력과 열정으로 미래를 설계하는 <br />
+            분야별 전문가들이 모여 혁신을 실현하고 있습니다.
+          </p>
+        </div>
       </section>
 
       {/* 직무 카드 그리드 */}
-      <section className="max-w-[1200px] mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-20">
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-32">
           {jobCategories.map((job, idx) => (
-            <div key={idx} className="group border-b border-slate-100 pb-12">
-              <div className="flex flex-col gap-6">
+            <div key={idx} className="group border-b-4 border-slate-900 pb-16">
+              <div className="flex flex-col gap-8">
                 <div>
-                  <span className="text-emerald-500 text-[14px] font-medium tracking-widest uppercase mb-2 block">
+                  <span className="text-emerald-600 text-[10px] font-black tracking-[0.3em] uppercase mb-4 block">
                     {job.subtitle}
                   </span>
-                  <h3 className="text-[32px] font-normal text-slate-900 group-hover:text-emerald-600 transition-colors">
+                  <h3 className="text-4xl md:text-5xl font-black text-slate-900 group-hover:text-emerald-600 transition-colors tracking-tight">
                     {job.title}
                   </h3>
                 </div>
                 
-                <p className="text-slate-600 text-[17px] font-light leading-relaxed">
+                <p className="text-xl text-slate-600 font-bold leading-tight tracking-tight">
                   {job.description}
                 </p>
 
-                <div className="bg-slate-50 p-8 rounded-sm">
-                  <h4 className="text-[15px] font-bold text-slate-800 mb-4 flex items-center gap-2">
-                    <span className="w-4 h-[1px] bg-slate-400"></span>
-                    주요 수행 업무
+                <div className="bg-slate-950 p-10 shadow-2xl relative overflow-hidden group-hover:bg-emerald-900 transition-colors duration-500">
+                  <h4 className="text-xs font-black text-emerald-400 mb-8 flex items-center gap-4 uppercase tracking-widest">
+                    <span className="w-8 h-[2px] bg-emerald-500"></span>
+                    Key Responsibilities
                   </h4>
-                  <ul className="space-y-3">
+                  <ul className="space-y-4">
                     {job.details.map((detail, i) => (
-                      <li key={i} className="text-slate-500 text-[15px] font-light flex items-start gap-2">
-                        <span className="text-emerald-400 mt-[2px]">•</span>
+                      <li key={i} className="text-white text-lg font-bold flex items-start gap-4">
+                        <span className="text-emerald-500 mt-1">/</span>
                         {detail}
                       </li>
                     ))}
                   </ul>
+                  <div className="absolute right-[-5%] bottom-[-10%] text-6xl text-white/5 font-black uppercase select-none pointer-events-none">
+                    {job.title}
+                  </div>
                 </div>
               </div>
             </div>
@@ -79,19 +85,22 @@ function JobIntroduction() {
       </section>
 
       {/* 인재상 연결 배너 */}
-      <section className="max-w-[1200px] mx-auto px-6 mt-32">
-        <div className="bg-slate-900 py-16 px-12 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="text-center md:text-left">
-            <h3 className="text-white text-[24px] font-normal mb-2">
-              여러분의 열정으로 함께 성장하고 싶습니다.
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 mt-40 pb-40">
+        <div className="bg-slate-950 py-20 px-16 flex flex-col lg:flex-row justify-between items-center gap-12 relative overflow-hidden border-t-4 border-emerald-500 shadow-2xl">
+          <div className="text-center lg:text-left relative z-10">
+            <h3 className="text-white text-3xl md:text-4xl font-black mb-6 tracking-tight">
+              여러분의 열정으로 <br className="md:hidden" /> 함께 성장하고 싶습니다.
             </h3>
-            <p className="text-slate-400 font-light">
+            <p className="text-slate-400 text-xl font-bold tracking-tight">
               나눔의 가치를 실천하고 미래를 개척할 인재를 기다립니다.
             </p>
           </div>
-          <button className="px-10 py-4 bg-emerald-500 text-white font-medium hover:bg-emerald-600 transition-colors cursor-pointer">
-            채용공고 확인하기
+          <button className="px-12 py-6 bg-emerald-500 text-white text-xs font-black tracking-[0.3em] uppercase hover:bg-emerald-600 transition-all shadow-2xl relative z-10">
+            VIEW OPEN POSITIONS +
           </button>
+          <div className="absolute left-[-2%] bottom-[-10%] text-[120px] text-white/5 font-black select-none pointer-events-none">
+            RECRUIT
+          </div>
         </div>
       </section>
     </main>

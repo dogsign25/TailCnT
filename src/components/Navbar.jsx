@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 const navigation = [
+  { name: 'HOME', href: '/' },
   { 
     name: '회사소개', href: '/about', 
     sub: [
@@ -47,38 +48,42 @@ function Navbar({ isHovered, onMenuClick }) {
             <li key={item.name} className="relative h-24 flex items-center group">
               <Link 
                 to={item.href}
-                className="text-[24px] font-normal text-slate-800 tracking-[-0.06em] hover:text-blue-700 transition-colors"
+                className="text-lg font-black text-slate-900 tracking-tight hover:text-emerald-700 transition-colors uppercase"
               >
                 {item.name}
               </Link>
-              <span className={`absolute bottom-0 left-0 h-[2px] bg-blue-600 transition-all duration-300 ${isHovered ? "w-0 group-hover:w-full" : "w-0"}`} />
+              <span className={`absolute bottom-0 left-0 h-[4px] bg-emerald-600 transition-all duration-500 ${isHovered ? "w-0 group-hover:w-full" : "w-0"}`} />
             </li>
           ))}
         </ul>
       </nav>
 
-      {/* 메가 드롭다운 패널 (Navbar 내부에 포함) */}
+      {/* 메가 드롭다운 패널 */}
       <div 
-        className={`absolute top-24 left-0 w-full overflow-hidden transition-all duration-500 ease-in-out border-t border-slate-50 bg-white shadow-xl ${
-          isHovered ? "max-h-[500px] opacity-100 py-12" : "max-h-0 opacity-0 pointer-events-none"
+        className={`absolute top-24 left-0 w-full overflow-hidden transition-all duration-700 ease-in-out bg-slate-950 shadow-2xl border-t border-white/5 ${
+          isHovered ? "max-h-[600px] opacity-100 py-20" : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >
-        <div className="flex justify-center">
+        <div className="flex justify-center relative">
           <div className="flex gap-20">
             {navigation.map((item) => (
-              <div key={item.name} className="w-[100px] flex flex-col gap-5 text-center"> 
+              <div key={item.name} className="w-[120px] flex flex-col gap-6 text-center"> 
                 {item.sub?.map((s) => (
                   <Link 
                     key={s.name} 
                     to={s.href} 
                     onClick={onMenuClick}
-                    className="text-[17px] font-light text-slate-400 hover:text-blue-700 transition-all whitespace-nowrap"
+                    className="text-sm font-bold text-slate-500 hover:text-emerald-400 transition-all whitespace-nowrap uppercase tracking-widest"
                   >
                     {s.name}
                   </Link>
                 ))}
               </div>
             ))}
+          </div>
+          {/* 장식용 대형 텍스트 */}
+          <div className="absolute left-10 top-0 text-9xl font-black text-white/5 select-none pointer-events-none">
+            TAEIL
           </div>
         </div>
       </div>

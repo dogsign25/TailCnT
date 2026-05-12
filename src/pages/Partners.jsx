@@ -45,42 +45,50 @@ function Partners() {
   return (
     <main className="pt-32 pb-40 bg-white">
       {/* 상단 타이틀 */}
-      <section className="max-w-[1600px] mx-auto px-12 mb-24">
-        <span className="text-emerald-600 text-[18px] tracking-[0.2em] uppercase mb-4 block">Partners</span>
-        <h2 className="text-[56px] font-normal text-slate-900 tracking-[-0.04em]">
-          신뢰를 바탕으로 <br />
-          <span className="text-slate-400">최고의 파트너와 함께합니다.</span>
-        </h2>
+      <section className="max-w-[1600px] mx-auto px-12 mb-32 animate-fadeIn">
+        <div className="border-b-2 border-slate-900 pb-12">
+          <span className="text-emerald-600 text-xs tracking-[0.3em] uppercase mb-6 block font-black">Partners</span>
+          <h2 className="text-5xl md:text-7xl font-black text-slate-900 tracking-tight">
+            신뢰를 바탕으로 <br />
+            <span className="text-emerald-600">최고의 파트너</span>와 함께합니다.
+          </h2>
+        </div>
       </section>
 
       {/* 파트너 그리드 섹션 */}
       <section className="max-w-[1600px] mx-auto px-12">
         <div className="flex flex-col gap-32">
           {partners.map((group, idx) => (
-            <div key={idx}>
+            <div key={idx} className="reveal" style={{ transitionDelay: `${idx * 200}ms` }}>
               {/* 카테고리 구분선 */}
-              <div className="flex items-center gap-6 mb-12">
-                <h3 className="text-[20px] font-normal text-slate-800 whitespace-nowrap italic tracking-wider">
+              <div className="flex items-center gap-6 mb-16">
+                <h3 className="text-2xl font-black text-slate-900 whitespace-nowrap tracking-[0.2em] uppercase">
                   {group.category}
                 </h3>
-                <div className="w-full h-[1px] bg-slate-100"></div>
+                <div className="flex-1 h-[2px] bg-slate-900"></div>
               </div>
 
               {/* 로고 그리드 */}
-              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-8">
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-0 border-t border-l border-slate-900">
                 {group.list.map((partner, pIdx) => (
                   <div 
                     key={pIdx} 
-                    className="aspect-[3/2] border border-slate-100 flex flex-col items-center justify-center p-6 hover:border-emerald-200 hover:shadow-sm transition-all group"
+                    className="aspect-[3/2] border-r border-b border-slate-900 flex flex-col items-center justify-center p-8 hover:bg-emerald-600 transition-all duration-500 group relative overflow-hidden cursor-pointer"
                   >
-                    {/* 실제 로고 이미지가 있다면 <img src={...} /> 로 대체 */}
-                    <div className="text-center">
-                      <p className="text-[18px] font-normal text-slate-700 mb-1 group-hover:text-emerald-700 transition-colors">
+                    <div className="relative z-10 text-center">
+                      <p className="text-2xl font-black text-slate-900 mb-3 group-hover:text-white transition-colors tracking-tighter">
                         {partner.name}
                       </p>
-                      <p className="text-[12px] font-light text-slate-300 uppercase tracking-tighter">
+                      <p className="text-[10px] font-black text-slate-300 group-hover:text-emerald-100 uppercase tracking-[0.3em] transition-colors">
                         {partner.desc}
                       </p>
+                    </div>
+                    {/* 배경 패턴 장식 */}
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity">
+                      <div className="absolute inset-0" style={{ 
+                        backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
+                        backgroundSize: '10px 10px' 
+                      }} />
                     </div>
                   </div>
                 ))}

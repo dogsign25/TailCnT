@@ -20,7 +20,7 @@ body {
   .nav-dropdown {
     @apply absolute top-full left-0 w-48 bg-white/95 backdrop-blur-md 
            shadow-xl rounded-2xl py-4 opacity-0 invisible translate-y-2 
-           transition-all duration-300 border border-blue-50 z-50;
+           transition-all duration-300 border border-emerald-50 z-50;
   }
   
   .group:hover .nav-dropdown {
@@ -29,15 +29,15 @@ body {
 
   /* 화려한 버튼 공통 스타일 */
   .btn-primary {
-    @apply bg-gradient-to-r from-blue-700 to-indigo-600 text-white 
-           px-6 py-2.5 rounded-full font-bold shadow-lg shadow-blue-200 
-           hover:shadow-blue-300 hover:scale-105 active:scale-95 transition-all;
+    @apply bg-gradient-to-r from-emerald-700 to-teal-600 text-white 
+           px-6 py-2.5 rounded-full font-bold shadow-lg shadow-emerald-200 
+           hover:shadow-emerald-300 hover:scale-105 active:scale-95 transition-all;
   }
 }
 
-/* 배경 움직이는 그라데이션 효과 */
+/* 배경 움직이는 그라데이션 효과 (그린 버전) */
 .bg-animate {
-  background: linear-gradient(-45deg, #1e3a8a, #1d4ed8, #2563eb, #3b82f6);
+  background: linear-gradient(-45deg, #064e3b, #065f46, #047857, #10b981);
   background-size: 400% 400%;
   animation: gradient 15s ease infinite;
 }
@@ -47,3 +47,29 @@ body {
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
+/* AI 대시보드 스캔 애니메이션 */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+.animate-scan {
+  animation: scan 3s linear infinite;
+}
+
+/* 스크롤 리빌 애니메이션 */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 딜레이 유틸리티 */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }

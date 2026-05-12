@@ -4,30 +4,30 @@ function Philosophy() {
   return (
     <main className="pt-32 pb-40 bg-white">
       {/* 상단 헤더 섹션 */}
-      <section className="max-w-[1600px] mx-auto px-12 mb-24">
-        <div className="border-b border-slate-100 pb-12">
-          <span className="text-emerald-600 text-[18px] tracking-[0.2em] uppercase mb-4 block font-light">
+      <section className="max-w-[1600px] mx-auto px-12 mb-24 animate-fadeIn">
+        <div className="border-b-2 border-slate-900 pb-12">
+          <span className="text-emerald-600 text-xs tracking-[0.3em] uppercase mb-6 block font-bold">
             Management Philosophy
           </span>
-          <h2 className="text-[56px] font-normal text-slate-900 leading-[1.1] tracking-[-0.04em]">
+          <h2 className="text-5xl md:text-7xl font-black text-slate-900 leading-[1.1] tracking-tight">
             전문건설산업의 <br />
-            <span className="text-slate-400">새로운 기준을 세웁니다.</span>
+            <span className="text-emerald-600">새로운 기준</span>을 세웁니다.
           </h2>
         </div>
       </section>
 
       {/* 비전 섹션 */}
       <section className="max-w-[1600px] mx-auto px-12 mb-32">
-        <div className="bg-slate-50 p-16 md:p-24 relative overflow-hidden">
+        <div className="bg-slate-950 p-16 md:p-24 relative overflow-hidden">
           <div className="relative z-10">
-            <span className="text-emerald-600 text-[20px] mb-6 block font-normal">Vision</span>
-            <h3 className="text-[36px] md:text-[42px] font-normal text-slate-800 leading-[1.4] tracking-tight max-w-4xl">
+            <span className="text-emerald-400 text-sm tracking-[0.2em] uppercase mb-8 block font-bold">Vision</span>
+            <h3 className="text-3xl md:text-5xl font-bold text-white leading-[1.4] tracking-tight max-w-4xl">
               시대변화에 적응하여 누구보다 앞선 기술로 <br />
               전문건설산업의 선도적 역할을 해 나갈 것입니다.
             </h3>
           </div>
           {/* 배경 대형 텍스트 장식 */}
-          <div className="absolute right-[-5%] bottom-[-10%] text-[200px] text-slate-100 font-normal select-none pointer-events-none">
+          <div className="absolute right-[-2%] bottom-[-5%] text-[180px] text-white/5 font-black select-none pointer-events-none">
             VISION
           </div>
         </div>
@@ -35,12 +35,12 @@ function Philosophy() {
 
       {/* 핵심가치 섹션 */}
       <section className="max-w-[1600px] mx-auto px-12 mb-32">
-        <div className="mb-12">
-          <h3 className="text-[32px] font-normal text-slate-900 tracking-tight">핵심가치</h3>
-          <div className="w-12 h-[2px] bg-emerald-500 mt-4"></div>
+        <div className="flex items-center gap-6 mb-16">
+          <h3 className="text-3xl font-black text-slate-900 tracking-tight">CORE VALUES</h3>
+          <div className="flex-1 h-[1px] bg-slate-100"></div>
         </div>
         
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-0 border-t border-l border-slate-100">
           {[
             { 
               title: "고객감동 및\n철저한 품질관리", 
@@ -55,27 +55,30 @@ function Philosophy() {
               desc: "끊임없는 기술 혁신과 효율적인 공정 관리를 통해 경쟁력을 강화합니다." 
             }
           ].map((item, idx) => (
-            <div key={idx} className="group p-10 border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-all duration-300">
-              <span className="text-[40px] text-emerald-100 font-normal mb-8 block group-hover:text-emerald-200">0{idx + 1}</span>
-              <h4 className="text-[24px] font-normal text-slate-800 mb-6 leading-tight whitespace-pre-line">
-                {item.title}
-              </h4>
-              <p className="text-[18px] text-slate-500 font-light leading-relaxed">
-                {item.desc}
-              </p>
+            <div key={idx} className="group p-12 border-r border-b border-slate-100 hover:bg-emerald-900 transition-all duration-500 overflow-hidden relative">
+               <span className="absolute right-8 top-8 text-8xl font-black text-slate-50 group-hover:text-emerald-800/40 transition-colors select-none pointer-events-none">0{idx + 1}</span>
+               <div className="relative z-10">
+                <div className="w-12 h-[3px] bg-emerald-500 mb-10" />
+                <h4 className="text-2xl font-black text-slate-900 group-hover:text-white mb-8 leading-tight whitespace-pre-line">
+                  {item.title}
+                </h4>
+                <p className="text-lg text-slate-500 group-hover:text-white/70 font-medium leading-relaxed">
+                  {item.desc}
+                </p>
+               </div>
             </div>
           ))}
         </div>
       </section>
 
       {/* 슬로건 섹션 */}
-      <section className="max-w-[1600px] mx-auto px-12">
-        <div className="mb-12">
-          <h3 className="text-[32px] font-normal text-slate-900 tracking-tight">슬로건</h3>
-          <div className="w-12 h-[2px] bg-emerald-500 mt-4"></div>
+      <section className="max-w-[1600px] mx-auto px-12 pb-40">
+        <div className="flex items-center gap-6 mb-16">
+          <h3 className="text-3xl font-black text-slate-900 tracking-tight">SLOGAN</h3>
+          <div className="flex-1 h-[1px] bg-slate-100"></div>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-12">
+        <div className="grid lg:grid-cols-3 gap-16">
           {[
             { 
               en: "One", 
@@ -93,12 +96,12 @@ function Philosophy() {
               desc: "미래지향적인 계획을 실현할 것입니다." 
             }
           ].map((item, idx) => (
-            <div key={idx} className="flex flex-col items-center text-center p-8">
-              <div className="w-24 h-24 rounded-full border border-slate-100 flex items-center justify-center mb-8 group-hover:bg-slate-50">
-                 <span className="text-[14px] tracking-widest text-emerald-600 uppercase font-normal">{item.en}</span>
+            <div key={idx} className="flex flex-col items-center text-center">
+              <div className="w-32 h-32 rounded-full border-2 border-emerald-100 flex items-center justify-center mb-10 group-hover:bg-emerald-50 transition-colors">
+                 <span className="text-xs tracking-[0.3em] text-emerald-600 uppercase font-black">{item.en}</span>
               </div>
-              <h4 className="text-[28px] font-normal text-slate-800 mb-4">{item.ko}</h4>
-              <p className="text-[18px] text-slate-500 font-light leading-relaxed">
+              <h4 className="text-3xl font-black text-slate-900 mb-6">{item.ko}</h4>
+              <p className="text-lg text-slate-500 font-medium leading-relaxed">
                 {item.desc}
               </p>
             </div>

@@ -42,73 +42,79 @@ const activities = [
 function Management() {
   return (
     <main className="pt-32 pb-40 bg-white">
-      {/* 1. 비전 섹션 (이미지 상단 문구 반영) */}
-      <section className="max-w-[1200px] mx-auto px-6 mb-24">
-        <div className="border-l-4 border-emerald-500 pl-8 mb-12">
-          <h2 className="text-[42px] font-bold text-slate-900 leading-tight mb-6">
-            “기업의 ESG 실천”
+      {/* 1. 비전 섹션 */}
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 mb-32 animate-fadeIn">
+        <div className="border-b-2 border-slate-900 pb-16 mb-20">
+          <span className="text-emerald-600 text-xs tracking-[0.3em] uppercase mb-6 block font-black">ESG Management</span>
+          <h2 className="text-5xl md:text-7xl font-black text-slate-900 leading-[1.1] tracking-tight mb-12">
+            지속가능한 가치, <br />
+            <span className="text-emerald-600">ESG</span>로 실현합니다.
           </h2>
-          <ul className="text-[18px] text-slate-600 font-light space-y-2">
-            <li>• 지속가능한 가치, ESG로 실현합니다</li>
-            <li>• 환경을 생각하고, 사회를 배려하며, 투명하게 경영합니다</li>
-            <li>• 가치 있는 경영, 모두를 위한 약속</li>
-            <li>• 지속가능한 미래, ESG로 연결합니다</li>
-            <li>• 기업의 성장은 지구와 함께 가야 합니다</li>
+          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-xl text-slate-600 font-bold tracking-tight">
+            <li className="flex items-center gap-3"><div className="w-2 h-2 bg-emerald-500 rounded-full" /> 환경을 생각하는 친환경 경영</li>
+            <li className="flex items-center gap-3"><div className="w-2 h-2 bg-emerald-500 rounded-full" /> 사회를 배려하는 책임 경영</li>
+            <li className="flex items-center gap-3"><div className="w-2 h-2 bg-emerald-500 rounded-full" /> 투명하고 공정한 지배구조</li>
           </ul>
         </div>
 
-        <div className="bg-slate-50 p-10 md:p-16 text-center">
-          <h3 className="text-[28px] md:text-[32px] font-normal text-slate-800 leading-snug">
-            “지속가능경영”을 위한 <br />
-            <span className="font-bold">책임 있는 리더십과 환경을 존중하고 사회적 책임을 다하는 기업</span>
+        <div className="bg-slate-950 p-16 md:p-24 text-center relative overflow-hidden">
+          <h3 className="text-3xl md:text-5xl font-black text-white leading-tight relative z-10">
+            책임 있는 리더십으로 <br />
+            <span className="text-emerald-400">지속가능한 미래</span>를 건설합니다.
           </h3>
+          <div className="absolute right-[-2%] bottom-[-5%] text-[150px] text-white/5 font-black select-none pointer-events-none tracking-tighter">
+            SUSTAINABILITY
+          </div>
         </div>
       </section>
 
       {/* 2. ESG 인포그래픽 섹션 */}
-      <section className="max-w-[1200px] mx-auto px-6 mb-32">
-        <div className="text-center mb-16">
-          <div className="inline-block border-2 border-emerald-500 px-8 py-4">
-            <p className="text-emerald-700 font-medium">
-              지속가능성을 달성하기 위한 <br />
-              <span className="text-[20px] font-bold text-slate-900">환경, 사회, 지배구조 등 세 가지 비재무적 요소</span>
-            </p>
-          </div>
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 mb-40">
+        <div className="flex items-center gap-6 mb-20">
+          <h3 className="text-3xl font-black text-slate-900 tracking-tight uppercase">Strategic Pillars</h3>
+          <div className="flex-1 h-[1px] bg-slate-100"></div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 border-t border-l border-slate-100">
           {esgDetails.map((item) => (
-            <div key={item.step} className="border border-slate-100 p-10 hover:shadow-xl transition-shadow">
-              <span className={`text-[40px] font-bold ${item.color} block mb-4`}>{item.step}</span>
-              <h4 className="text-[22px] font-bold text-slate-900 mb-8 border-b pb-4">{item.category}</h4>
-              <ul className="space-y-3">
-                {item.points.map((p, i) => (
-                  <li key={i} className="text-slate-500 font-light flex items-center gap-2">
-                    <span className="w-1 h-1 bg-slate-300 rounded-full"></span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
+            <div key={item.step} className="group p-12 border-r border-b border-slate-100 hover:bg-emerald-900 transition-all duration-500 relative overflow-hidden">
+              <span className={`text-8xl font-black text-slate-50 group-hover:text-emerald-800/40 transition-colors select-none pointer-events-none absolute right-8 top-8`}>{item.step}</span>
+              <div className="relative z-10">
+                <div className={`w-12 h-[3px] bg-emerald-500 mb-10`} />
+                <h4 className="text-2xl font-black text-slate-900 group-hover:text-white mb-10">{item.category}</h4>
+                <ul className="space-y-4">
+                  {item.points.map((p, i) => (
+                    <li key={i} className="text-lg text-slate-500 group-hover:text-white/70 font-bold flex items-center gap-3">
+                      <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 3. 실천 활동 섹션 (하단 이미지 반영) */}
-      <section className="max-w-[1200px] mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+      {/* 3. 실천 활동 섹션 */}
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 pb-40">
+        <div className="flex items-center gap-6 mb-20">
+          <h3 className="text-3xl font-black text-slate-900 tracking-tight uppercase">Social Responsibility</h3>
+          <div className="flex-1 h-[1px] bg-slate-100"></div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {activities.map((act, idx) => (
-            <div key={idx} className="group">
-              <div className="mb-6 text-center">
-                <h4 className="text-[24px] font-bold text-slate-900 mb-2">{act.type}</h4>
-                <p className="text-slate-400 text-[14px]">{act.title}</p>
-              </div>
-              <div className="aspect-[3/4] overflow-hidden bg-slate-100 mb-4">
+            <div key={idx} className="group border-b-4 border-transparent hover:border-emerald-500 transition-all duration-300">
+              <div className="aspect-[3/4] overflow-hidden bg-slate-100 mb-8 shadow-xl">
                 <img 
                   src={act.img} 
                   alt={act.title} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
+              </div>
+              <div className="pb-8">
+                <span className="text-emerald-600 text-xs font-black tracking-widest uppercase mb-4 block">{act.type}</span>
+                <h4 className="text-xl font-black text-slate-900 leading-tight group-hover:text-emerald-700 transition-colors">{act.title}</h4>
               </div>
             </div>
           ))}

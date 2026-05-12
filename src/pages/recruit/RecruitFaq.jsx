@@ -53,40 +53,43 @@ function RecruitFaq() {
   return (
     <main className="pt-32 pb-40 bg-white">
       {/* 상단 섹션 */}
-      <section className="max-w-[1000px] mx-auto px-6 mb-20 text-center">
-        <h2 className="text-[48px] font-bold text-slate-900 tracking-tight mb-6">채용 FAQ</h2>
-        <p className="text-[18px] text-slate-500 font-light leading-relaxed">
-          태일씨앤티 채용에 대해 자주 묻는 질문들을 모았습니다. <br />
-          추가 문의사항은 채용 담당자에게 문의해 주세요.
-        </p>
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 mb-24 animate-fadeIn">
+        <div className="border-b-2 border-slate-900 pb-12">
+          <span className="text-emerald-600 text-xs tracking-[0.3em] uppercase mb-6 block font-black">Careers</span>
+          <h2 className="text-5xl md:text-7xl font-black text-slate-900 tracking-tight mb-8">채용 FAQ</h2>
+          <p className="text-xl md:text-2xl text-slate-500 font-bold leading-tight tracking-tight">
+            태일씨앤티 채용에 대해 자주 묻는 질문들을 모았습니다. <br />
+            추가 문의사항은 채용 담당자에게 문의해 주세요.
+          </p>
+        </div>
       </section>
 
       {/* 아코디언 리스트 */}
-      <section className="max-w-[1000px] mx-auto px-6">
-        <div className="border-t-2 border-slate-900">
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16">
+        <div className="border-t-4 border-slate-900 shadow-2xl">
           {faqData.map((item, idx) => (
             <div key={idx} className="border-b border-slate-100">
               <button
                 onClick={() => toggleFaq(idx)}
-                className="w-full py-7 flex justify-between items-center text-left hover:text-emerald-500 transition-colors group"
+                className="w-full py-10 flex justify-between items-center text-left hover:bg-emerald-50/20 transition-all group px-10"
               >
-                <span className="text-[18px] font-medium text-slate-800 group-hover:text-emerald-600">
-                  <span className="text-emerald-500 mr-4 font-bold">Q.</span>
+                <span className="text-xl md:text-2xl font-black text-slate-900 group-hover:text-emerald-700 transition-colors">
+                  <span className="text-emerald-500 mr-6 font-black italic">Q.</span>
                   {item.question}
                 </span>
-                <span className={`text-[24px] transform transition-transform duration-300 ${openIndex === idx ? 'rotate-180' : ''}`}>
+                <span className={`text-3xl font-black transform transition-transform duration-500 ${openIndex === idx ? 'rotate-180 text-emerald-600' : 'text-slate-300'}`}>
                   {openIndex === idx ? '−' : '+'}
                 </span>
               </button>
               
               <div 
-                className={`overflow-hidden transition-all duration-300 bg-slate-50 ${
+                className={`overflow-hidden transition-all duration-500 bg-slate-950 ${
                   openIndex === idx ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
                 }`}
               >
-                <div className="p-8 text-[16px] text-slate-600 leading-relaxed flex gap-4">
-                  <span className="text-slate-400 font-bold">A.</span>
-                  <p className="break-keep">{item.answer}</p>
+                <div className="p-12 text-lg text-white font-bold leading-relaxed flex gap-8">
+                  <span className="text-emerald-400 font-black italic text-2xl shrink-0">A.</span>
+                  <p className="break-keep opacity-90">{item.answer}</p>
                 </div>
               </div>
             </div>
@@ -94,9 +97,12 @@ function RecruitFaq() {
         </div>
 
         {/* 하단 문의 안내 */}
-        <div className="mt-20 p-10 bg-slate-50 rounded-sm text-center">
-          <p className="text-slate-500 mb-2">찾으시는 답변이 없으신가요?</p>
-          <p className="text-slate-900 font-bold text-[20px]">채용담당자 : recruit@taeilcnt.co.kr</p>
+        <div className="mt-20 p-16 bg-slate-900 text-center relative overflow-hidden border-t-4 border-emerald-500 shadow-2xl">
+          <p className="text-emerald-400 font-black uppercase tracking-widest mb-4 relative z-10">Still have questions?</p>
+          <p className="text-white font-black text-3xl md:text-4xl tracking-tight relative z-10">recruit@taeilcnt.co.kr</p>
+          <div className="absolute right-[-2%] bottom-[-10%] text-[100px] text-white/5 font-black select-none pointer-events-none">
+            RECRUIT
+          </div>
         </div>
       </section>
     </main>

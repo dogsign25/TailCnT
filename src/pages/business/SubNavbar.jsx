@@ -14,16 +14,16 @@ const subMenus = [
 
 function SubNavbar() {
   return (
-    <nav className="flex flex-wrap gap-x-10 gap-y-4 border-b border-slate-100 pb-6 mb-16">
+    <nav className="flex flex-wrap gap-x-16 gap-y-8 border-b-2 border-slate-900 pb-10 mb-20">
       {subMenus.map((menu) => (
         <NavLink
           key={menu.slug}
           to={menu.path}
           className={({ isActive }) => 
-            `text-[18px] transition-all duration-300 relative cursor-pointer py-2 ${
+            `text-lg transition-all duration-300 relative cursor-pointer py-2 tracking-[0.2em] uppercase ${
               isActive 
-                ? "text-emerald-600 font-medium" 
-                : "text-slate-400 font-light hover:text-slate-600"
+                ? "text-emerald-600 font-black" 
+                : "text-slate-300 font-black hover:text-slate-900"
             }`
           }
         >
@@ -31,7 +31,7 @@ function SubNavbar() {
             <>
               {menu.name}
               {isActive && (
-                <span className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-emerald-600 z-10" />
+                <span className="absolute bottom-[-10px] left-0 w-full h-[6px] bg-emerald-600 z-10" />
               )}
             </>
           )}

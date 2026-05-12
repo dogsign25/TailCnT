@@ -8,8 +8,8 @@ function Header() {
 
   return (
     <header 
-      className={`fixed top-0 w-full z-[100] transition-all duration-300 ${
-        isHovered ? "bg-white" : "bg-white/95 backdrop-blur-md shadow-sm"
+      className={`fixed top-0 w-full z-[100] transition-all duration-500 ${
+        isHovered ? "bg-white" : "bg-white/95 backdrop-blur-xl shadow-2xl"
       }`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -18,8 +18,8 @@ function Header() {
         <div className="flex justify-between items-center h-24">
           
           {/* 로고 영역 */}
-          <Link to="/" className="flex items-center w-48">
-            <div className="h-40 flex items-center"> 
+          <Link to="/" className="flex items-center w-64">
+            <div className="h-48 flex items-center"> 
               <OptimizedImage 
                 src="태일-로고-removebg-preview.webp" 
                 alt="태일씨앤티" 
@@ -28,14 +28,14 @@ function Header() {
             </div>
           </Link>
 
-          {/* 분리한 Navbar 컴포넌트 (드롭다운까지 이 안에 다 있음) */}
+          {/* 분리한 Navbar 컴포넌트 */}
           <Navbar isHovered={isHovered} onMenuClick={() => setIsHovered(false)} />
 
           {/* 우측 유틸리티 */}
-          <div className="hidden lg:flex items-center justify-end gap-6 w-48 text-[15px] font-light text-slate-300">
-            <button className="hover:text-slate-900 transition-colors uppercase">KR</button>
-            <span>|</span>
-            <button className="hover:text-slate-900 transition-colors uppercase">EN</button>
+          <div className="hidden lg:flex items-center justify-end gap-8 w-64 text-xs font-black text-slate-400">
+            <button className="hover:text-emerald-600 transition-colors uppercase tracking-[0.2em]">KR</button>
+            <span className="text-slate-100">/</span>
+            <button className="hover:text-emerald-600 transition-colors uppercase tracking-[0.2em]">EN</button>
           </div>
         </div>
       </div>

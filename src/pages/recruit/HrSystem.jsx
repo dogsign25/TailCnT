@@ -47,90 +47,98 @@ function HrSystem() {
   return (
     <main className="pt-32 pb-40 bg-white">
       {/* 헤더 섹션 */}
-      <section className="max-w-[1200px] mx-auto px-6 mb-24 text-center">
-        <span className="text-emerald-500 font-medium tracking-widest uppercase mb-4 block">HR System</span>
-        <h2 className="text-[48px] font-bold text-slate-900 tracking-tight mb-6 text-center">인사제도</h2>
-        <p className="text-[20px] text-slate-500 font-light max-w-[750px] mx-auto leading-relaxed">
-          태일씨앤티는 구성원의 전문성과 인성을 중시하며, <br />
-          함께 성장하고 소통하는 조직 문화를 지향합니다.
-        </p>
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 mb-32 animate-fadeIn">
+        <div className="border-b-2 border-slate-900 pb-12">
+          <span className="text-emerald-600 text-xs tracking-[0.3em] uppercase mb-6 block font-black">Careers</span>
+          <h2 className="text-5xl md:text-7xl font-black text-slate-900 tracking-tight mb-8 text-center">인사제도</h2>
+          <p className="text-xl md:text-2xl text-slate-500 font-bold max-w-[850px] mx-auto leading-tight tracking-tight text-center">
+            태일씨앤티는 구성원의 전문성과 인성을 중시하며, <br />
+            함께 성장하고 소통하는 조직 문화를 지향합니다.
+          </p>
+        </div>
       </section>
 
-      {/* 1. 인재상 섹션 (이미지 다이어그램 기반) */}
-      <section className="max-w-[1200px] mx-auto px-6 mb-32">
-        <div className="flex items-center justify-center gap-3 mb-16">
-          <div className="h-[1px] w-12 bg-slate-200"></div>
-          <h3 className="text-[28px] font-bold text-slate-900">인재상</h3>
-          <div className="h-[1px] w-12 bg-slate-200"></div>
+      {/* 1. 인재상 섹션 */}
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 mb-40">
+        <div className="flex items-center gap-6 mb-20">
+          <h3 className="text-3xl font-black text-slate-900 tracking-tight uppercase">Talent Model</h3>
+          <div className="flex-1 h-[1px] bg-slate-100"></div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-200 border border-slate-200">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l border-slate-100 shadow-2xl">
           {talentCoreValues.map((item, idx) => (
-            <div key={idx} className="bg-white p-12 md:p-16 hover:bg-slate-50 transition-colors group">
-              <div className="flex flex-col items-center text-center">
-                <div className="w-16 h-16 bg-slate-900 text-white rounded-full flex items-center justify-center mb-8 group-hover:bg-emerald-500 transition-colors duration-500">
+            <div key={idx} className="bg-white p-12 md:p-16 hover:bg-emerald-900 transition-all duration-500 group border-r border-b border-slate-100 relative overflow-hidden">
+              <div className="flex flex-col items-center text-center relative z-10">
+                <div className="w-20 h-20 bg-slate-950 text-emerald-400 flex items-center justify-center mb-10 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-500 transform group-hover:rotate-[360deg]">
                   {item.icon}
                 </div>
-                <span className="text-emerald-500 text-[13px] font-bold tracking-wider uppercase mb-2">{item.subtitle}</span>
-                <h4 className="text-[26px] font-bold text-slate-900 mb-4">{item.title}</h4>
-                <p className="text-slate-500 font-light leading-relaxed break-keep">
+                <span className="text-emerald-600 group-hover:text-emerald-300 text-[10px] font-black tracking-widest uppercase mb-4">{item.subtitle}</span>
+                <h4 className="text-2xl font-black text-slate-900 group-hover:text-white mb-6">{item.title}</h4>
+                <p className="text-slate-500 group-hover:text-white/70 font-bold leading-tight break-keep">
                   {item.desc}
                 </p>
+              </div>
+              <div className="absolute right-[-10%] bottom-[-10%] text-6xl text-slate-50 group-hover:text-white/5 font-black uppercase select-none pointer-events-none">
+                {item.title}
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 2. 평가 및 보상제도 섹션 (기존 내용 유지) */}
-      <section className="max-w-[1200px] mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+      {/* 2. 평가 및 보상제도 섹션 */}
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 pb-40">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-slate-900 border-t-4 border-slate-900 shadow-2xl">
           
           {/* 평가제도 */}
-          <div className="bg-white p-10 border border-slate-100 shadow-sm">
-            <h3 className="text-[24px] font-bold text-slate-900 mb-10 flex items-center gap-3">
-              <span className="w-8 h-8 bg-emerald-500 text-white rounded-full flex items-center justify-center text-[14px]">01</span>
-              평가제도
-            </h3>
-            <div className="space-y-8">
-              <div className="flex gap-6">
-                <div className="text-emerald-500 font-bold text-[18px] pt-1">01</div>
+          <div className="bg-white p-16 md:p-20">
+            <div className="flex items-center gap-6 mb-16">
+              <span className="text-emerald-600 text-5xl font-black italic">01</span>
+              <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tight">Evaluation</h3>
+            </div>
+            <div className="space-y-12">
+              <div className="flex gap-8 group">
+                <div className="w-12 h-12 bg-slate-100 flex items-center justify-center text-slate-400 font-black group-hover:bg-emerald-500 group-hover:text-white transition-colors shrink-0">1</div>
                 <div>
-                  <h4 className="text-[18px] font-bold mb-2">성과 기반 평가</h4>
-                  <p className="text-slate-500 font-light text-[15px]">개인별 MBO(목표관리) 설정을 통한 객관적이고 공정한 성과 측정</p>
+                  <h4 className="text-xl font-black mb-4">성과 기반 평가</h4>
+                  <p className="text-slate-500 font-bold text-lg leading-tight tracking-tight">개인별 MBO(목표관리) 설정을 통한 객관적이고 공정한 성과 측정</p>
                 </div>
               </div>
-              <div className="flex gap-6">
-                <div className="text-emerald-500 font-bold text-[18px] pt-1">02</div>
+              <div className="flex gap-8 group">
+                <div className="w-12 h-12 bg-slate-100 flex items-center justify-center text-slate-400 font-black group-hover:bg-emerald-500 group-hover:text-white transition-colors shrink-0">2</div>
                 <div>
-                  <h4 className="text-[18px] font-bold mb-2">역량 다면 평가</h4>
-                  <p className="text-slate-500 font-light text-[15px]">직무 전문성 및 조직 융화도를 판단하는 입체적 평가</p>
+                  <h4 className="text-xl font-black mb-4">역량 다면 평가</h4>
+                  <p className="text-slate-500 font-bold text-lg leading-tight tracking-tight">직무 전문성 및 조직 융화도를 판단하는 입체적 평가</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* 보상제도 */}
-          <div className="bg-slate-900 p-10 text-white relative overflow-hidden flex flex-col justify-between">
-            <h3 className="text-[24px] font-bold mb-10 flex items-center gap-3 relative z-10">
-              <span className="w-8 h-8 bg-emerald-500 text-white rounded-full flex items-center justify-center text-[14px]">02</span>
-              보상제도
-            </h3>
-            <ul className="space-y-6 relative z-10 mb-4">
-              <li className="flex justify-between items-center border-b border-white/10 pb-4">
-                <span className="font-light text-slate-400">경쟁력 있는 연봉</span>
-                <span className="font-bold text-emerald-400 uppercase tracking-wider text-sm">Industry Top</span>
-              </li>
-              <li className="flex justify-between items-center border-b border-white/10 pb-4">
-                <span className="font-light text-slate-400">성과 인센티브</span>
-                <span className="font-bold text-emerald-400 uppercase tracking-wider text-sm">Profit Share</span>
-              </li>
-              <li className="flex justify-between items-center">
-                <span className="font-light text-slate-400">우수사원/장기근속 포상</span>
-                <span className="font-bold text-emerald-400 uppercase tracking-wider text-sm">Refresh & Reward</span>
-              </li>
-            </ul>
-            <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl"></div>
+          <div className="bg-emerald-950 p-16 md:p-20 text-white relative overflow-hidden flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-6 mb-16">
+                <span className="text-emerald-400 text-5xl font-black italic">02</span>
+                <h3 className="text-3xl font-black uppercase tracking-tight">Reward</h3>
+              </div>
+              <ul className="space-y-10 relative z-10">
+                <li className="flex justify-between items-end border-b border-white/10 pb-6">
+                  <span className="font-bold text-slate-400 text-lg">경쟁력 있는 연봉</span>
+                  <span className="font-black text-emerald-400 uppercase tracking-[0.2em] text-sm">Industry Top</span>
+                </li>
+                <li className="flex justify-between items-end border-b border-white/10 pb-6">
+                  <span className="font-bold text-slate-400 text-lg">성과 인센티브</span>
+                  <span className="font-black text-emerald-400 uppercase tracking-[0.2em] text-sm">Profit Share</span>
+                </li>
+                <li className="flex justify-between items-end border-b border-white/10 pb-6">
+                  <span className="font-bold text-slate-400 text-lg">우수사원/장기근속 포상</span>
+                  <span className="font-black text-emerald-400 uppercase tracking-[0.2em] text-sm">Refresh & Reward</span>
+                </li>
+              </ul>
+            </div>
+            <div className="absolute right-[-10%] bottom-[-5%] text-[120px] text-white/5 font-black select-none pointer-events-none">
+              VALUE
+            </div>
           </div>
 
         </div>

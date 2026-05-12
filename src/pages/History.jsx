@@ -79,46 +79,49 @@ function History() {
   return (
     <main className="pt-32 pb-40 bg-white">
       {/* 상단 타이틀 */}
-      <section className="max-w-[1600px] mx-auto px-12 mb-24">
-        <span className="text-emerald-600 text-[18px] tracking-[0.2em] uppercase mb-4 block">History</span>
-        <h2 className="text-[56px] font-normal text-slate-900 tracking-[-0.04em]">
-          태일씨앤티가 걸어온 <br />
-          <span className="text-slate-400">성장의 기록입니다.</span>
-        </h2>
+      <section className="max-w-[1600px] mx-auto px-12 mb-32 animate-fadeIn">
+        <div className="border-b-2 border-slate-900 pb-12">
+          <span className="text-emerald-600 text-xs tracking-[0.3em] uppercase mb-6 block font-black">History</span>
+          <h2 className="text-5xl md:text-7xl font-black text-slate-900 tracking-tight">
+            태일씨앤티가 걸어온 <br />
+            <span className="text-emerald-600">성장의 기록</span>입니다.
+          </h2>
+        </div>
       </section>
 
       {/* 연혁 타임라인 섹션 */}
       <section className="max-w-[1600px] mx-auto px-12">
         <div className="relative">
           {/* 수직선 */}
-          <div className="absolute left-[150px] top-0 bottom-0 w-[1px] bg-slate-200 hidden md:block"></div>
+          <div className="absolute left-[200px] top-0 bottom-0 w-[2px] bg-slate-100 hidden md:block"></div>
 
           {historyData.map((group, index) => (
             <div key={index} className="flex flex-col md:flex-row mb-32 relative">
               {/* 연도 표시 */}
-              <div className="md:w-[150px] mb-8 md:mb-0">
-                <span className="text-[40px] font-normal text-slate-900 sticky top-40">
+              <div className="md:w-[200px] mb-8 md:mb-0">
+                <span className="text-5xl md:text-6xl font-black text-slate-900 sticky top-40 block">
                   {group.year}
                 </span>
+                <div className="w-12 h-[4px] bg-emerald-500 mt-4" />
               </div>
 
               {/* 해당 연도 아이템 리스트 */}
               <div className="md:pl-24 flex-1">
                 <div className="grid gap-y-10">
                   {group.items.map((item, idx) => (
-                    <div key={idx} className="relative flex flex-col md:flex-row md:items-center group">
+                    <div key={idx} className="relative flex flex-col md:flex-row md:items-center group py-4">
                       {/* 타임라인 포인트 */}
-                      <div className="absolute left-[-101px] top-[14px] w-3 h-3 rounded-full bg-white border-2 border-emerald-500 z-10 hidden md:block group-hover:bg-emerald-500 transition-colors"></div>
+                      <div className="absolute left-[-126px] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border-4 border-emerald-500 z-10 hidden md:block group-hover:scale-125 transition-transform"></div>
                       
-                      <div className="flex items-center gap-6">
-                        <span className="text-[18px] font-normal text-emerald-600 w-12 italic">
+                      <div className="flex items-center gap-10">
+                        <span className="text-xl font-black text-emerald-600 w-16 tabular-nums">
                           {item.date}
                         </span>
-                        <div className="flex flex-col md:flex-row md:items-center gap-3">
-                          <span className="px-3 py-1 bg-slate-100 text-slate-500 text-[12px] font-normal rounded tracking-tighter w-fit">
+                        <div className="flex flex-col md:flex-row md:items-center gap-4">
+                          <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-black uppercase tracking-widest rounded-sm shrink-0">
                             {item.category}
                           </span>
-                          <p className="text-[20px] font-light text-slate-700 leading-tight">
+                          <p className="text-xl md:text-2xl font-bold text-slate-800 group-hover:text-emerald-700 transition-colors leading-snug">
                             {item.title}
                           </p>
                         </div>

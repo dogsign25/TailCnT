@@ -31,62 +31,64 @@ function News() {
   return (
     <main className="pt-32 pb-40 bg-white">
       {/* 상단 헤더 섹션 */}
-      <section className="max-w-[1200px] mx-auto px-6 mb-16">
-        <span className="text-emerald-600 text-[16px] tracking-[0.2em] uppercase mb-4 block font-light">
-          PR Center
-        </span>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <h2 className="text-[48px] font-normal text-slate-900 tracking-[-0.04em]">NEWS</h2>
-          <p className="text-slate-400 pb-2">전체 <span className="text-slate-900 font-medium">180</span>건</p>
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 mb-20 animate-fadeIn">
+        <div className="border-b-2 border-slate-900 pb-12">
+          <span className="text-emerald-600 text-xs tracking-[0.3em] uppercase mb-6 block font-black">
+            PR Center
+          </span>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <h2 className="text-5xl md:text-7xl font-black text-slate-900 tracking-tight">NEWS</h2>
+            <p className="text-slate-400 font-bold pb-4">TOTAL <span className="text-slate-900">180</span> POSTS</p>
+          </div>
         </div>
       </section>
 
       {/* 검색 필터 섹션 */}
-      <section className="max-w-[1200px] mx-auto px-6 mb-12">
-        <div className="flex flex-wrap gap-2 p-6 bg-slate-50 border border-slate-100">
-          <select className="px-4 py-2 bg-white border border-slate-200 text-[14px] outline-none focus:border-emerald-500">
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16 mb-20">
+        <div className="flex flex-wrap gap-4 p-8 bg-slate-900 shadow-2xl">
+          <select className="px-6 py-4 bg-white border-0 text-sm font-black outline-none focus:ring-2 focus:ring-emerald-500 min-w-[120px]">
             <option>전체</option>
             <option>제목</option>
             <option>내용</option>
           </select>
-          <div className="flex-1 min-w-[200px] relative">
+          <div className="flex-1 min-w-[300px] relative">
             <input 
               type="text" 
               placeholder="검색어를 입력하세요"
-              className="w-full px-4 py-2 bg-white border border-slate-200 text-[14px] outline-none focus:border-emerald-500"
+              className="w-full px-8 py-4 bg-white border-0 text-sm font-bold outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
-          <button className="px-8 py-2 bg-slate-900 text-white text-[14px] hover:bg-emerald-700 transition-colors cursor-pointer">
-            검색
+          <button className="px-12 py-4 bg-emerald-600 text-white text-sm font-black tracking-widest uppercase hover:bg-emerald-700 transition-all cursor-pointer">
+            SEARCH
           </button>
         </div>
       </section>
 
       {/* 뉴스 리스트 섹션 */}
-      <section className="max-w-[1200px] mx-auto px-6">
-        <div className="flex flex-col border-t-2 border-slate-900">
+      <section className="max-w-[1400px] mx-auto px-8 md:px-16">
+        <div className="flex flex-col border-t-4 border-slate-900">
           {newsData.map((news) => (
             <div 
               key={news.id} 
-              className="group py-10 border-b border-slate-100 flex flex-col md:flex-row gap-6 md:items-center hover:bg-slate-50/50 transition-colors cursor-pointer px-4"
+              className="group py-12 border-b border-slate-100 flex flex-col md:flex-row gap-10 md:items-center hover:bg-emerald-50/20 transition-all cursor-pointer"
             >
               <div className="flex-1">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-emerald-600 text-[13px] font-medium uppercase tracking-wider">
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-black uppercase tracking-widest">
                     {news.category}
                   </span>
                   {news.isNew && (
-                    <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                    <span className="bg-red-500 text-white text-[10px] font-black px-2 py-0.5 animate-pulse">NEW</span>
                   )}
                 </div>
-                <h3 className="text-[20px] md:text-[22px] font-normal text-slate-900 mb-3 group-hover:text-emerald-700 transition-colors">
+                <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-6 group-hover:text-emerald-700 transition-colors leading-tight">
                   {news.title}
                 </h3>
-                <p className="text-slate-500 font-light line-clamp-2 leading-relaxed max-w-[900px]">
+                <p className="text-lg text-slate-500 font-medium line-clamp-2 leading-relaxed max-w-4xl">
                   {news.description}
                 </p>
               </div>
-              <div className="text-slate-300 font-light text-[15px] md:text-right shrink-0">
+              <div className="text-slate-300 font-bold text-lg tabular-nums md:text-right shrink-0">
                 {news.date}
               </div>
             </div>
