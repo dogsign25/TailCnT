@@ -171,7 +171,7 @@ export default function Home() {
 
         {/* ── 히어로 텍스트 콘텐츠 (영상이 한 번 끝나면 나타나도록 수정) ── */}
         <div
-          className={`relative z-10 h-full flex flex-col justify-end pb-48 md:pb-64 transition-all duration-1000 ease-out ${isVideoEnded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+          className={`relative z-10 h-full flex flex-col justify-end pb-48 md:pb-64 transition-all duration-1000 ease-out ${(scrollY > 50 || isVideoEnded) ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           style={{
             transform: `translateY(${scrollY * 0.2}px)`,

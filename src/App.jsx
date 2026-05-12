@@ -1,8 +1,6 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import About from "./pages/About";
-//import Business from "./pages/Business";
-//import Contact from "./pages/Contact";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Philosophy from "./pages/Philosophy";
@@ -13,7 +11,6 @@ import Location from "./pages/Location";
 import Housing from "./pages/business/Housing";
 import Office from "./pages/business/Office";
 import BusinessLayout from "./pages/business/BusinessLayout";
-import SubNavbar from "./pages/business/SubNavbar";
 import Medical from "./pages/business/Medical";
 import Plant from "./pages/business/Plant";
 import Highrise from "./pages/business/Highrise";
@@ -27,23 +24,31 @@ import HrSystem from "./pages/recruit/HrSystem";
 import Welfare from "./pages/recruit/Welfare";
 import RecruitFaq from "./pages/recruit/RecruitFaq";
 
-function App() {
-  return (
-    <BrowserRouter>
-      <div className="min-h-screen bg-slate-50 text-slate-900">
-        <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/philosophy" element={<Philosophy />} />
-          <Route path="/history" element={<History />} />
-          <Route path="/partners" element={<Partners />} />
-          <Route path="/cert" element={<Certifications />} />
-          <Route path="/location" element={<Location />} />
+// Admin Pages
+import AdminLayout from "./pages/admin/AdminLayout";
+import Dashboard from "./pages/admin/Dashboard";
+import NewsAdmin from "./pages/admin/NewsAdmin";
+import ProjectAdmin from "./pages/admin/ProjectAdmin";
+import Login from "./pages/admin/Login";
 
-          {/* 사업실적 그룹 (서브 네비게이션 포함) */}
-          <Route path="/business" element={<BusinessLayout />}>
-         
+function Layout() {
+  const location = useLocation();
+  const isAdminPath = location.pathname.startsWith("/admin");
+
+  return (
+    <div className={`min-h-screen ${isAdminPath ? "bg-slate-50" : "bg-slate-50 text-slate-900"}`}>
+      {!isAdminPath && <Header />}
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/philosophy" element={<Philosophy />} />
+        <Route path="/history" element={<History />} />
+        <Route path="/partners" element={<Partners />} />
+        <Route path="/cert" element={<Certifications />} />
+        <Route path="/location" element={<Location />} />
+
+        <Route path="/business" element={<BusinessLayout />}>
           <Route index element={<Navigate to="housing" replace />} />
           <Route path="housing" element={<Housing />} />
           <Route path="office" element={<Office />} />
@@ -52,32 +57,47 @@ function App() {
           <Route path="highrise" element={<Highrise />} />
           <Route path="retail" element={<Retail />} />
           <Route path="etc" element={<Etc />} />
-          </Route>
+        </Route>
 
-
-          <Route path="/pr">
+        <Route path="/pr">
           <Route index element={<Navigate to="news" replace />} />
           <Route path="news" element={<News />} />
           <Route path="youtube" element={<Youtube />} />
-          </Route>
+        </Route>
 
-          <Route path="/esg">
+        <Route path="/esg">
           <Route index element={<Navigate to="management" replace />} />
           <Route path="management" element={<Management />} />
-          </Route>
+        </Route>
 
-          <Route path="/recruit">
+        <Route path="/recruit">
           <Route index element={<Navigate to="job" replace />} />
           <Route path="job" element={<JobIntroduction />} />
           <Route path="hrsystem" element={<HrSystem />} />
           <Route path="welfare" element={<Welfare />} />
           <Route path="faq" element={<RecruitFaq />} />
-          </Route>
+        </Route>
 
+        {/* Admin Routes */}
+        <Route path="/admin/login" element={<Login />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="news" element={<NewsAdmin />} />
+          <Route path="projects" element={<ProjectAdmin />} />
+        </Route>
 
-        </Routes>
-        <Footer />
-      </div>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      {!isAdminPath && <Footer />}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Layout />
     </BrowserRouter>
   );
 }

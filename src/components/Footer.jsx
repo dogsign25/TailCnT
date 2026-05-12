@@ -47,6 +47,7 @@ export default function Footer() {
           <div className="flex gap-10">
             <span className="hover:text-emerald-400 cursor-pointer transition-colors">Privacy Policy</span>
             <span className="hover:text-emerald-400 cursor-pointer transition-colors">Terms of Use</span>
+            <a href="/admin" className="hover:text-emerald-400 cursor-pointer transition-colors">Admin Access</a>
           </div>
         </div>
       </div>
