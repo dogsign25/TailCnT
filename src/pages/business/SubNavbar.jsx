@@ -10,6 +10,7 @@ const subMenus = [
   { name: '초고층', slug: 'highrise', path: '/business/highrise' },
   { name: '판매시설', slug: 'retail', path: '/business/retail' },
   { name: '기타', slug: 'etc', path: '/business/etc' },
+  { name: '프로젝트 맵', slug: 'map', path: '/business/map' },
 ];
 
 function SubNavbar() {

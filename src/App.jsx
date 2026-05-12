@@ -16,6 +16,7 @@ import Plant from "./pages/business/Plant";
 import Highrise from "./pages/business/Highrise";
 import Retail from "./pages/business/Retail";
 import Etc from "./pages/business/Etc";
+import ProjectMap from "./pages/business/ProjectMap";
 import News from "./pages/pr/News";
 import Youtube from "./pages/pr/Youtube";
 import Management from "./pages/esg/Management";
@@ -57,6 +58,7 @@ function Layout() {
           <Route path="highrise" element={<Highrise />} />
           <Route path="retail" element={<Retail />} />
           <Route path="etc" element={<Etc />} />
+          <Route path="map" element={<ProjectMap />} />
         </Route>
 
         <Route path="/pr">
